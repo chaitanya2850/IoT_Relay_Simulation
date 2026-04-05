@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "author": "Relay Fix",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 140, "left": -40, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay", "top": -20, "left": 220, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": -100, "left": 420, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": 500, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "uno:5V", "relay:VCC", "red", [] ],
+    [ "uno:GND", "relay:GND", "black", [] ],
+    [ "uno:7", "relay:IN", "green", [] ],
+
+    [ "uno:5V", "relay:COM", "red", [] ],
+    [ "relay:NO", "led:A", "green", [] ],
+    [ "led:C", "r1:1", "black", [] ],
+    [ "r1:2", "uno:GND", "black", [] ]
+  ],
+  "dependencies": {}
+}
